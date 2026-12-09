@@ -1,211 +1,496 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050713">
+  <meta name="description" content="Tharun Kumar — Computer Science and AI/ML student, Python developer and aspiring AI engineer.">
+  <title>Tharun Kumar | AI/ML Developer</title>
 
-<title>Tharun Kumar | AI & ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
 </head>
 
 <body>
 
-<div id="particles-js"></div>
+  <div id="loader">
+    <div class="loader-logo">T<span>.</span></div>
+    <div class="loader-line"><span></span></div>
+    <p>INITIALIZING THARUN.EXE...</p>
+  </div>
 
-<header>
+  <canvas id="stars"></canvas>
+  <div class="noise"></div>
+  <div class="cursor-glow"></div>
 
-<nav>
-<h2>Tharun Kumar</h2>
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">THARUN<span>.</span>EXE</a>
 
-<ul>
-<li><a href="#about">About</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
 
-</nav>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#journey">JOURNEY</a>
+        <a href="#contact" class="nav-cta">LET'S CONNECT ↗</a>
+      </div>
+    </nav>
+  </header>
 
-<div class="hero">
+  <main>
 
-<img src="profile.jpg" class="profile">
+    <!-- HERO -->
+    <section class="hero section" id="home">
 
-<h1>U Tharun Kumar</h1>
+      <div class="hero-left reveal">
+        <div class="availability">
+          <span class="live-dot"></span>
+          OPEN TO INTERNSHIPS & FULL-TIME ROLES
+        </div>
 
-<h3><span id="typing"></span></h3>
+        <p class="hero-intro">HELLO WORLD, I'M</p>
 
-<a href="#contact" class="btn">Hire Me</a>
+        <h1>THARUN<br>
+          <span class="gradient">KUMAR</span><span class="period">.</span>
+        </h1>
 
-</div>
+        <div class="typing-line">
+          <span class="muted">Aspiring</span>
+          <span id="typing">AI Engineer</span><span class="blink">_</span>
+        </div>
 
-</header>
+        <p class="hero-description">
+          Final-year B.Tech Computer Science student specializing in
+          Artificial Intelligence & Machine Learning. I explore the
+          intersection of code, intelligence and real-world problem solving.
+          I don't just want to use technology. I want to understand it,
+          build with it and create something meaningful.
+        </p>
 
-<section id="about">
+        <div class="hero-buttons">
+          <a href="#projects" class="btn primary">EXPLORE MY WORK <span>↗</span></a>
+          <a href="resume.pdf" target="_blank" class="btn secondary">MY RESUME ↓</a>
+        </div>
 
-<h2>About Me</h2>
+        <div class="socials">
+          <a href="https://github.com/tharun4352" target="_blank">GITHUB ↗</a>
+          <a href="https://www.linkedin.com/" target="_blank">LINKEDIN ↗</a>
+          <a href="mailto:tharuninjothi@gmail.com">EMAIL ↗</a>
+        </div>
+      </div>
 
-<div class="glass">
+      <div class="hero-right reveal">
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
 
-<p>
-Motivated B.Tech CSE (AI & ML) student passionate about Machine Learning,
-Artificial Intelligence, Data Analytics and Web Development.
+        <div id="three-container">
+          <div class="three-fallback">AI</div>
+        </div>
 
-I enjoy solving real-world problems through technology and continuously
-improving my technical skills through projects, internships and certifications.
-</p>
+        <div class="floating-card card-one">
+          <span class="card-icon">✦</span>
+          <div><small>CORE INTEREST</small><strong>ARTIFICIAL INTELLIGENCE</strong></div>
+        </div>
 
-</div>
+        <div class="floating-card card-two">
+          <span class="card-icon">⌘</span>
+          <div><small>DEVELOPMENT</small><strong>PYTHON + MACHINE LEARNING</strong></div>
+        </div>
 
-</section>
+        <div class="hero-caption">EXPLORING THE FUTURE, ONE LINE AT A TIME.</div>
+      </div>
 
-<section id="skills">
+      <div class="hero-bottom">
+        <span>BASED IN INDIA</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+        <span>CREATIVE MIND / TECHNICAL SOUL</span>
+      </div>
+    </section>
 
-<h2>Technical Skills</h2>
+    <!-- QUICK STATS -->
+    <section class="stats-section">
+      <div class="stat">
+        <h2>01<span>+</span></h2>
+        <p>AI/ML SPECIALIZATION</p>
+      </div>
+      <div class="stat">
+        <h2>05<span>+</span></h2>
+        <p>ACADEMIC & PRACTICAL PROJECTS</p>
+      </div>
+      <div class="stat">
+        <h2>∞</h2>
+        <p>THINGS LEFT TO LEARN</p>
+      </div>
+      <div class="stat">
+        <h2>2027</h2>
+        <p>READY FOR THE NEXT CHAPTER</p>
+      </div>
+    </section>
 
-<div class="skills">
+    <!-- ABOUT -->
+    <section class="section about" id="about">
 
-<div class="skill">
-<span>Python</span>
-<div class="bar"><div class="progress python"></div></div>
-</div>
+      <div class="section-label reveal">01 / WHO AM I?</div>
 
-<div class="skill">
-<span>Machine Learning</span>
-<div class="bar"><div class="progress ml"></div></div>
-</div>
+      <div class="section-title reveal">
+        <h2>More than a student.<br>
+          <span class="gradient">A mind under construction.</span>
+        </h2>
+      </div>
 
-<div class="skill">
-<span>SQL / MySQL</span>
-<div class="bar"><div class="progress sql"></div></div>
-</div>
+      <div class="about-grid">
 
-<div class="skill">
-<span>HTML/CSS</span>
-<div class="bar"><div class="progress html"></div></div>
-</div>
+        <div class="profile-card reveal">
+          <div class="profile-frame">
+            <img src="profile.jpg" alt="Tharun Kumar" onerror="this.style.display='none';this.parentElement.classList.add('no-photo')">
+            <span class="profile-placeholder">TK<span>.</span></span>
+            <div class="photo-tag">THE HUMAN BEHIND THE CODE</div>
+          </div>
+          <div class="profile-details">
+            <h3>Tharun Kumar</h3>
+            <p>Computer Science & Engineering · AI/ML</p>
+            <div class="profile-status"><span class="live-dot"></span> BUILDING MY FUTURE</div>
+          </div>
+        </div>
 
-<div class="skill">
-<span>JavaScript</span>
-<div class="bar"><div class="progress js"></div></div>
-</div>
+        <div class="about-content reveal">
+          <p class="big-text">
+            "Curiosity got me into technology.
+            Building things keeps me here."
+          </p>
 
-</div>
+          <p>
+            I'm a final-year B.Tech student at <strong>Sanskriti University</strong>,
+            specializing in Artificial Intelligence and Machine Learning.
+            My journey is about learning how intelligent systems work and
+            applying those ideas to practical problems.
+          </p>
 
-</section>
+          <p>
+            I've explored machine learning through projects involving
+            agriculture, healthcare and predictive analytics. I've also
+            worked with Python, Flask, TensorFlow, data preprocessing and
+            web technologies.
+          </p>
 
-<section id="experience">
+          <p>
+            Recently, I worked on a data engineering assessment called
+            <strong>Swap Ledger</strong>, where I explored data validation,
+            version handling, stock calculations and reconciliation.
+          </p>
 
-<h2>Experience</h2>
+          <p>
+            I'm still developing my technical depth, and that's exactly
+            what excites me. I'm looking for opportunities where I can
+            contribute, learn from experienced people and grow into a
+            capable engineer.
+          </p>
 
-<div class="card">
+          <div class="about-tags">
+            <span>PROBLEM SOLVING</span>
+            <span>CONTINUOUS LEARNING</span>
+            <span>BUILDING PROJECTS</span>
+            <span>AI ENTHUSIAST</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<h3>Machine Learning Intern</h3>
+    <!-- WHAT I DO -->
+    <section class="section" id="focus">
+      <div class="section-label reveal">02 / WHAT INTERESTS ME</div>
+      <div class="section-title reveal">
+        <h2>Where my curiosity <span class="gradient">lives.</span></h2>
+        <p>Areas I'm learning, exploring and looking forward to mastering.</p>
+      </div>
 
-<p>
-Worked on Machine Learning concepts including data preprocessing,
-model training, feature engineering and prediction systems.
-Implemented ML models using Python, Pandas, NumPy and Scikit-Learn.
-Gained practical experience in data analysis and AI-based solutions.
-</p>
+      <div class="focus-grid">
+        <article class="focus-card reveal">
+          <div class="focus-number">01</div>
+          <div class="focus-icon">✳</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Understanding intelligent systems and how AI can solve practical problems.</p>
+          <span>MY MAIN INTEREST</span>
+        </article>
 
-</div>
+        <article class="focus-card reveal">
+          <div class="focus-number">02</div>
+          <div class="focus-icon">◈</div>
+          <h3>Machine Learning</h3>
+          <p>Learning algorithms, predictive models, classification and model evaluation.</p>
+          <span>HANDS-ON PROJECTS</span>
+        </article>
 
-<div class="card">
+        <article class="focus-card reveal">
+          <div class="focus-number">03</div>
+          <div class="focus-icon">⌘</div>
+          <h3>Generative AI</h3>
+          <p>Exploring LLMs, RAG concepts and the next generation of AI applications.</p>
+          <span>EXPLORING</span>
+        </article>
 
-<h3>Machine Learning Internship Certificate</h3>
+        <article class="focus-card reveal">
+          <div class="focus-number">04</div>
+          <div class="focus-icon">▤</div>
+          <h3>Data Science</h3>
+          <p>Working with datasets, preprocessing, analysis and extracting useful insights.</p>
+          <span>LEARNING BY DOING</span>
+        </article>
 
-<p>
-Successfully completed Machine Learning Internship Program certified through
-TRYST IIT Delhi, gaining exposure to AI, Machine Learning workflows,
-predictive analytics and real-world applications.
-</p>
+        <article class="focus-card reveal">
+          <div class="focus-number">05</div>
+          <div class="focus-icon">{ }</div>
+          <h3>Python Development</h3>
+          <p>Building scripts, applications and backend logic using Python.</p>
+          <span>DEVELOPMENT</span>
+        </article>
 
-</div>
+        <article class="focus-card reveal">
+          <div class="focus-number">06</div>
+          <div class="focus-icon">⌬</div>
+          <h3>Technology & Innovation</h3>
+          <p>Experimenting with ideas and understanding how emerging technology changes industries.</p>
+          <span>ALWAYS CURIOUS</span>
+        </article>
+      </div>
+    </section>
 
-</section>
+    <!-- SKILLS -->
+    <section class="section skills" id="skills">
+      <div class="section-label reveal">03 / MY TECH STACK</div>
+      <div class="section-title reveal">
+        <h2>Tools of my <span class="gradient">trade.</span></h2>
+        <p>Technologies I've worked with and continue to improve in.</p>
+      </div>
 
-<section id="projects">
+      <div class="skills-layout">
+        <div class="skill-category reveal">
+          <h3><span>01</span> PROGRAMMING</h3>
+          <div class="skill-item"><span>Python</span><span>CORE LANGUAGE</span></div>
+          <div class="skill-item"><span>SQL</span><span>DATABASE QUERIES</span></div>
+          <div class="skill-item"><span>Java</span><span>FUNDAMENTALS</span></div>
+        </div>
 
-<h2>Projects</h2>
+        <div class="skill-category reveal">
+          <h3><span>02</span> AI / ML & DATA</h3>
+          <div class="skill-item"><span>Machine Learning</span><span>PROJECT EXPERIENCE</span></div>
+          <div class="skill-item"><span>TensorFlow</span><span>PROJECT EXPERIENCE</span></div>
+          <div class="skill-item"><span>Pandas & NumPy</span><span>DATA HANDLING</span></div>
+          <div class="skill-item"><span>Generative AI</span><span>LEARNING</span></div>
+        </div>
 
-<div class="project-grid">
+        <div class="skill-category reveal">
+          <h3><span>03</span> WEB DEVELOPMENT</h3>
+          <div class="skill-item"><span>HTML & CSS</span><span>FRONTEND</span></div>
+          <div class="skill-item"><span>JavaScript</span><span>FUNDAMENTALS</span></div>
+          <div class="skill-item"><span>Flask</span><span>PROJECT EXPERIENCE</span></div>
+        </div>
 
-<div class="card">
-<h3>Student Portal Website</h3>
-<p>
-Developed responsive student portal using HTML, CSS,
-JavaScript and GitHub.
-</p>
-</div>
+        <div class="skill-category reveal">
+          <h3><span>04</span> TOOLS & WORKFLOW</h3>
+          <div class="skill-item"><span>Git & GitHub</span><span>VERSION CONTROL</span></div>
+          <div class="skill-item"><span>Google Colab</span><span>NOTEBOOKS</span></div>
+          <div class="skill-item"><span>VS Code</span><span>DEVELOPMENT</span></div>
+          <div class="skill-item"><span>Jupyter Notebook</span><span>EXPERIMENTATION</span></div>
+        </div>
+      </div>
 
-<div class="card">
-<h3>Street Food Website</h3>
-<p>
-Food ordering and display website with responsive design.
-</p>
-</div>
+      <div class="skill-note reveal">
+        <span>!</span> I believe in honest skill representation. My experience levels vary by technology, and I'm actively improving through projects and practice.
+      </div>
+    </section>
 
-<div class="card">
-<h3>Kidney Disease Prediction</h3>
-<p>
-Machine Learning model for disease prediction using Python
-and healthcare datasets.
-</p>
-</div>
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects">
+      <div class="section-label reveal">04 / SELECTED PROJECTS</div>
+      <div class="section-title reveal">
+        <h2>Ideas turned into <span class="gradient">code.</span></h2>
+        <p>Some of the projects that have shaped my learning journey.</p>
+      </div>
 
-</div>
+      <div class="project-grid">
 
-</section>
+        <article class="project-card reveal">
+          <div class="project-visual agri">
+            <div class="project-visual-icon">🌱</div>
+            <div class="visual-code">AI AGRICULTURE SYSTEM / 001</div>
+          </div>
+          <div class="project-info">
+            <div class="project-type">AI / COMPUTER VISION</div>
+            <h3>AgriMind</h3>
+            <p class="project-subtitle">AI Agriculture Assistant</p>
+            <p>A machine-learning powered agriculture project that uses plant images to explore disease classification and support farmers with technology.</p>
+            <div class="project-tags"><span>Python</span><span>Flask</span><span>TensorFlow</span><span>CNN</span></div>
+            <a href="https://agriculture-hsez.onrender.com/" target="_blank" class="project-link">EXPLORE PROJECT ↗</a>
+          </div>
+        </article>
 
-<section id="certifications">
+        <article class="project-card reveal">
+          <div class="project-visual ledger">
+            <div class="project-visual-icon">▤</div>
+            <div class="visual-code">DATA ENGINEERING / 002</div>
+          </div>
+          <div class="project-info">
+            <div class="project-type">DATA ENGINEERING</div>
+            <h3>Swap Ledger</h3>
+            <p class="project-subtitle">Battery Swap Stock & Reconciliation</p>
+            <p>A technical assessment project that processes scanner records, validates data, resolves scan versions and produces daily stock and reconciliation outputs.</p>
+            <div class="project-tags"><span>Python</span><span>Pandas</span><span>CSV</span><span>Testing</span></div>
+            <a href="https://github.com/tharun4352/swap-ledger-assessment" target="_blank" class="project-link">VIEW REPOSITORY ↗</a>
+          </div>
+        </article>
 
-<h2>Certifications</h2>
+        <article class="project-card reveal">
+          <div class="project-visual health">
+            <div class="project-visual-icon">♡</div>
+            <div class="visual-code">PREDICTIVE ANALYTICS / 003</div>
+          </div>
+          <div class="project-info">
+            <div class="project-type">MACHINE LEARNING</div>
+            <h3>Diabetes Prediction</h3>
+            <p class="project-subtitle">Healthcare Data Classification</p>
+            <p>An academic ML project exploring healthcare data, preprocessing, classification and predictive modelling.</p>
+            <div class="project-tags"><span>Python</span><span>Machine Learning</span><span>Data</span></div>
+            <span class="project-link project-static">ACADEMIC PROJECT</span>
+          </div>
+        </article>
 
-<div class="card">
-<ul>
-<li>Machine Learning Internship – TRYST IIT Delhi</li>
-<li>Data Structures & Algorithms – Infosys</li>
-</ul>
-</div>
+        <article class="project-card reveal">
+          <div class="project-visual car">
+            <div class="project-visual-icon">🚘</div>
+            <div class="visual-code">REGRESSION MODEL / 004</div>
+          </div>
+          <div class="project-info">
+            <div class="project-type">PREDICTIVE MODELLING</div>
+            <h3>Car Price Prediction</h3>
+            <p class="project-subtitle">Regression-Based Estimation</p>
+            <p>A project exploring vehicle-related features and regression techniques to estimate car prices using historical data.</p>
+            <div class="project-tags"><span>Python</span><span>Regression</span><span>ML</span></div>
+            <span class="project-link project-static">ACADEMIC PROJECT</span>
+          </div>
+        </article>
 
-</section>
+        <article class="project-card reveal">
+          <div class="project-visual kidney">
+            <div class="project-visual-icon">✚</div>
+            <div class="visual-code">CLASSIFICATION / 005</div>
+          </div>
+          <div class="project-info">
+            <div class="project-type">HEALTHCARE MACHINE LEARNING</div>
+            <h3>Kidney Disease Prediction</h3>
+            <p class="project-subtitle">Data-Driven Classification</p>
+            <p>An academic project focused on preparing healthcare data and exploring classification models for kidney disease prediction.</p>
+            <div class="project-tags"><span>Python</span><span>ML</span><span>Data Preprocessing</span></div>
+            <span class="project-link project-static">ACADEMIC PROJECT</span>
+          </div>
+        </article>
 
-<section id="contact">
+      </div>
+    </section>
 
-<h2>Contact</h2>
+    <!-- EDUCATION AND CERTIFICATES -->
+    <section class="section journey" id="journey">
+      <div class="section-label reveal">05 / EDUCATION & LEARNING</div>
+      <div class="section-title reveal">
+        <h2>The journey <span class="gradient">so far.</span></h2>
+      </div>
 
-<div class="glass">
+      <div class="journey-grid">
+        <div class="timeline reveal">
+          <h3 class="column-title">EDUCATION</h3>
 
-<p>📧 tharuninjothi@gmail.com</p>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <small>2023 — 2027</small>
+            <h3>Bachelor of Technology</h3>
+            <p>Computer Science & Engineering</p>
+            <p class="timeline-detail">Specialization: Artificial Intelligence & Machine Learning</p>
+            <strong>Sanskriti University</strong>
+            <span class="timeline-badge">FINAL YEAR</span>
+          </div>
+        </div>
 
-<p>📱 6300746825</p>
+        <div class="timeline reveal">
+          <h3 class="column-title">TRAINING & CERTIFICATIONS</h3>
 
-<p>📍 Hyderabad, India</p>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <small>TRAINING</small>
+            <h3>Data Science with Generative AI</h3>
+            <p>Medha Edu Tech</p>
+            <p class="timeline-detail">Exposure to data science concepts and Generative AI.</p>
+          </div>
 
-<p>
-LinkedIn:
-<a href="https://linkedin.com" target="_blank">
-Visit Profile
-</a>
-</p>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <small>INTERNSHIP PROGRAM</small>
+            <h3>Machine Learning</h3>
+            <p>TRYST — IIT Delhi</p>
+            <p class="timeline-detail">Machine learning internship program.</p>
+          </div>
 
-</div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <small>CERTIFICATION</small>
+            <h3>LCAT Certificate</h3>
+            <p>LabMentrix</p>
+            <p class="timeline-detail">Additional learning milestone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-</section>
+    <!-- CAREER -->
+    <section class="career-section">
+      <div class="career-box reveal">
+        <div class="section-label">06 / WHAT'S NEXT?</div>
+        <h2>Ready to turn<br><span class="gradient">potential into impact.</span></h2>
+        <p>
+          I'm actively looking for paid internships and entry-level opportunities
+          where I can apply my knowledge, contribute to real projects and grow
+          as an engineer.
+        </p>
 
-<footer>
-<p>© 2026 Tharun Kumar | AI & ML Engineer</p>
-</footer>
+        <div class="career-details">
+          <div><small>AVAILABILITY</small><strong>January 2027</strong></div>
+          <div><small>WORK PREFERENCE</small><strong>Work from Office</strong></div>
+          <div><small>ROLE INTERESTS</small><strong>AI / ML / GenAI / Python</strong></div>
+          <div><small>PREFERRED LOCATIONS</small><strong>Hyderabad · Bangalore · Chennai · Pune</strong></div>
+        </div>
+      </div>
+    </section>
 
-<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-<script src="script.js"></script>
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="section-label reveal">07 / LET'S CONNECT</div>
+      <div class="contact-content reveal">
+        <p class="contact-small">HAVE AN OPPORTUNITY OR AN INTERESTING IDEA?</p>
+        <h2>Let's make<br><span class="gradient">something happen.</span></h2>
+        <p>Whether it's an internship, a project collaboration or just a conversation about technology, I'd love to connect.</p>
+        <a class="btn primary contact-btn" href="mailto:tharuninjothi@gmail.com?subject=Let's%20Connect%20-%20Tharun%20Kumar">SEND ME AN EMAIL ↗</a>
+
+        <div class="contact-socials">
+          <a href="mailto:tharuninjothi@gmail.com">EMAIL</a>
+          <a href="https://github.com/tharun4352" target="_blank">GITHUB</a>
+          <a href="https://www.linkedin.com/" target="_blank">LINKEDIN</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="#home" class="logo">THARUN<span>.</span>EXE</a>
+    <p>Designed, developed & continuously improved by Tharun Kumar.</p>
+    <span>© <span id="year"></span> ALL RIGHTS RESERVED</span>
+  </footer>
 
 </body>
 </html>
