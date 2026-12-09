@@ -11,7 +11,8 @@ window.addEventListener("load", () => {
   }, 1600);
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 
 // ======================================
@@ -35,7 +36,8 @@ let deleting = false;
 function typeAnimation() {
   const current = roles[role];
 
-  typingElement.textContent = current.substring(0, character);
+  typingElement.textContent =
+    current.substring(0, character);
 
   if (!deleting) {
     character++;
@@ -62,7 +64,7 @@ typeAnimation();
 
 
 // ======================================
-// 3. THREE.JS 3D NEURAL NETWORK SPHERE
+// 3. THREE.JS 3D AI SPHERE
 // ======================================
 
 const container = document.getElementById("three-container");
@@ -84,8 +86,15 @@ try {
     antialias: true
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+  );
+
+  renderer.setSize(
+    container.clientWidth,
+    container.clientHeight
+  );
+
   renderer.setClearColor(0x000000, 0);
 
   container.appendChild(renderer.domElement);
@@ -93,48 +102,72 @@ try {
   const mainGroup = new THREE.Group();
   scene.add(mainGroup);
 
-  // Main glowing wireframe sphere
-  const sphereGeometry = new THREE.IcosahedronGeometry(1.45, 2);
+  // Main neural sphere
 
-  const sphereMaterial = new THREE.MeshBasicMaterial({
-    color: 0x4ddfff,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.58
-  });
+  const sphereGeometry =
+    new THREE.IcosahedronGeometry(1.45, 2);
 
-  const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+  const sphereMaterial =
+    new THREE.MeshBasicMaterial({
+      color: 0x4ddfff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.58
+    });
+
+  const sphere = new THREE.Mesh(
+    sphereGeometry,
+    sphereMaterial
+  );
+
   mainGroup.add(sphere);
 
-  // Inner glowing core
-  const coreGeometry = new THREE.IcosahedronGeometry(0.9, 2);
+  // Inner core
 
-  const coreMaterial = new THREE.MeshBasicMaterial({
-    color: 0x815bff,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.2
-  });
+  const coreGeometry =
+    new THREE.IcosahedronGeometry(0.9, 2);
 
-  const core = new THREE.Mesh(coreGeometry, coreMaterial);
+  const coreMaterial =
+    new THREE.MeshBasicMaterial({
+      color: 0x815bff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.2
+    });
+
+  const core = new THREE.Mesh(
+    coreGeometry,
+    coreMaterial
+  );
+
   mainGroup.add(core);
 
   // Outer sphere
-  const outerGeometry = new THREE.IcosahedronGeometry(1.8, 1);
 
-  const outerMaterial = new THREE.MeshBasicMaterial({
-    color: 0x9b79ff,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.12
-  });
+  const outerGeometry =
+    new THREE.IcosahedronGeometry(1.8, 1);
 
-  const outer = new THREE.Mesh(outerGeometry, outerMaterial);
+  const outerMaterial =
+    new THREE.MeshBasicMaterial({
+      color: 0x9b79ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.12
+    });
+
+  const outer = new THREE.Mesh(
+    outerGeometry,
+    outerMaterial
+  );
+
   mainGroup.add(outer);
 
-  // Create network particles
+  // Floating network particles
+
   const particleCount = 420;
-  const positions = new Float32Array(particleCount * 3);
+
+  const positions =
+    new Float32Array(particleCount * 3);
 
   for (let i = 0; i < particleCount; i++) {
     const radius = 1.5 + Math.random() * 1.3;
@@ -152,18 +185,20 @@ try {
   }
 
   const particleGeometry = new THREE.BufferGeometry();
+
   particleGeometry.setAttribute(
     "position",
     new THREE.BufferAttribute(positions, 3)
   );
 
-  const particleMaterial = new THREE.PointsMaterial({
-    color: 0x70dfff,
-    size: 0.025,
-    transparent: true,
-    opacity: 0.9,
-    blending: THREE.AdditiveBlending
-  });
+  const particleMaterial =
+    new THREE.PointsMaterial({
+      color: 0x70dfff,
+      size: 0.025,
+      transparent: true,
+      opacity: 0.9,
+      blending: THREE.AdditiveBlending
+    });
 
   const particles = new THREE.Points(
     particleGeometry,
@@ -172,9 +207,15 @@ try {
 
   mainGroup.add(particles);
 
-  // Glowing orbital rings
+  // Orbital rings
+
   function createRing(radius, color, rotation) {
-    const geometry = new THREE.TorusGeometry(radius, 0.008, 8, 150);
+    const geometry = new THREE.TorusGeometry(
+      radius,
+      0.008,
+      8,
+      150
+    );
 
     const material = new THREE.MeshBasicMaterial({
       color,
@@ -182,27 +223,49 @@ try {
       opacity: 0.45
     });
 
-    const ring = new THREE.Mesh(geometry, material);
-    ring.rotation.set(rotation[0], rotation[1], rotation[2]);
+    const ring = new THREE.Mesh(
+      geometry,
+      material
+    );
+
+    ring.rotation.set(
+      rotation[0],
+      rotation[1],
+      rotation[2]
+    );
 
     mainGroup.add(ring);
+
     return ring;
   }
 
-  const ring1 = createRing(2.0, 0x4ddfff, [1.1, 0.4, 0.5]);
-  const ring2 = createRing(2.15, 0x9b79ff, [0.3, 1.1, 0.7]);
-  const ring3 = createRing(1.95, 0xe58cff, [1.5, 0.2, 0.2]);
+  const ring1 = createRing(
+    2.0, 0x4ddfff, [1.1, 0.4, 0.5]
+  );
+
+  const ring2 = createRing(
+    2.15, 0x9b79ff, [0.3, 1.1, 0.7]
+  );
+
+  const ring3 = createRing(
+    1.95, 0xe58cff, [1.5, 0.2, 0.2]
+  );
 
   // Mouse interaction
+
   let mouseX = 0;
   let mouseY = 0;
 
-  window.addEventListener("mousemove", (event) => {
-    mouseX = (event.clientX / window.innerWidth - 0.5) * 0.6;
-    mouseY = (event.clientY / window.innerHeight - 0.5) * 0.6;
+  window.addEventListener("mousemove", event => {
+    mouseX =
+      (event.clientX / window.innerWidth - 0.5) * 0.6;
+
+    mouseY =
+      (event.clientY / window.innerHeight - 0.5) * 0.6;
   });
 
-  // Animation
+  // 3D animation
+
   const clock = new THREE.Clock();
 
   function animate() {
@@ -217,6 +280,7 @@ try {
     core.rotation.x += 0.001;
 
     outer.rotation.y -= 0.001;
+
     particles.rotation.y += 0.0015;
 
     ring1.rotation.z += 0.002;
@@ -229,14 +293,16 @@ try {
     mainGroup.rotation.x +=
       (-mouseY - mainGroup.rotation.x) * 0.025;
 
-    mainGroup.position.y = Math.sin(elapsed * 0.8) * 0.08;
+    mainGroup.position.y =
+      Math.sin(elapsed * 0.8) * 0.08;
 
     renderer.render(scene, camera);
   }
 
   animate();
 
-  // Responsive rendering
+  // Responsive 3D canvas
+
   const resizeObserver = new ResizeObserver(() => {
     const width = container.clientWidth;
     const height = container.clientHeight;
@@ -264,7 +330,8 @@ const canvas = document.getElementById("stars");
 const ctx = canvas.getContext("2d");
 
 let stars = [];
-let width, height;
+let width;
+let height;
 
 function setupStars() {
   width = canvas.width = window.innerWidth;
@@ -296,9 +363,18 @@ function drawStars() {
     }
 
     ctx.beginPath();
-    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
 
-    ctx.fillStyle = `rgba(110, 190, 255, ${star.alpha})`;
+    ctx.arc(
+      star.x,
+      star.y,
+      star.radius,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle =
+      `rgba(110,190,255,${star.alpha})`;
+
     ctx.fill();
   });
 
@@ -321,9 +397,8 @@ const navLinks = document.getElementById("navLinks");
 menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("open");
 
-  menuBtn.textContent = navLinks.classList.contains("open")
-    ? "✕"
-    : "☰";
+  menuBtn.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
@@ -361,13 +436,19 @@ document.querySelectorAll(".reveal").forEach(element => {
 // 7. CUSTOM MOUSE GLOW
 // ======================================
 
-const cursorGlow = document.querySelector(".cursor-glow");
+const cursorGlow =
+  document.querySelector(".cursor-glow");
 
 if (window.matchMedia("(pointer: fine)").matches) {
+
   window.addEventListener("mousemove", event => {
-    cursorGlow.style.left = event.clientX + "px";
-    cursorGlow.style.top = event.clientY + "px";
+    cursorGlow.style.left =
+      event.clientX + "px";
+
+    cursorGlow.style.top =
+      event.clientY + "px";
   });
+
 } else {
   cursorGlow.style.display = "none";
 }
